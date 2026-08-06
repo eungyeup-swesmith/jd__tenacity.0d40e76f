@@ -345,12 +345,6 @@ class BaseRetrying(ABC):
 
         return wrapped_f  # type: ignore[return-value]
 
-    def begin(self) -> None:
-        self.statistics.clear()
-        self.statistics["start_time"] = time.monotonic()
-        self.statistics["attempt_number"] = 1
-        self.statistics["idle_for"] = 0
-
     def _add_action_func(self, fn: t.Callable[..., t.Any]) -> None:
         self.iter_state.actions.append(fn)
 
@@ -434,20 +428,6 @@ class BaseRetrying(ABC):
             self._add_action_func(self.before_sleep)
 
         self._add_action_func(lambda rs: DoSleep(rs.upcoming_sleep))
-
-    def __iter__(self) -> t.Generator[AttemptManager, None, None]:
-        self.begin()
-
-        retry_state = RetryCallState(self, fn=None, args=(), kwargs={})
-        while True:
-            do = self.iter(retry_state=retry_state)
-            if isinstance(do, DoAttempt):
-                yield AttemptManager(retry_state=retry_state)
-            elif isinstance(do, DoSleep):
-                retry_state.prepare_for_next_attempt()
-                self.sleep(do)
-            else:
-                break
 
     @abstractmethod
     def __call__(
