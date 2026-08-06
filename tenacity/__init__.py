@@ -413,7 +413,6 @@ class BaseRetrying(ABC):
 
             def exc_check(rs: "RetryCallState") -> None:
                 fut = t.cast(Future, rs.outcome)
-                retry_exc = self.retry_error_cls(fut)
                 if self.reraise:
                     raise retry_exc.reraise()
                 raise retry_exc from fut.exception()
@@ -423,8 +422,6 @@ class BaseRetrying(ABC):
 
         def next_action(rs: "RetryCallState") -> None:
             sleep = rs.upcoming_sleep
-            rs.next_action = RetryAction(sleep)
-            rs.idle_for += sleep
             self.statistics["idle_for"] += sleep
             self.statistics["attempt_number"] += 1
 
