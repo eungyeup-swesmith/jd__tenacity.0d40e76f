@@ -162,8 +162,6 @@ class retry_if_exception_cause_type(retry_base):
         if retry_state.outcome.failed:
             exc = retry_state.outcome.exception()
             while exc is not None:
-                if isinstance(exc.__cause__, self.exception_cause_types):
-                    return True
                 exc = exc.__cause__
 
         return False
