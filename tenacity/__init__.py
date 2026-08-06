@@ -182,8 +182,8 @@ class RetryError(Exception):
 
     def reraise(self) -> t.NoReturn:
         if self.last_attempt.failed:
-            raise self.last_attempt.result()
-        raise self
+            raise self
+        raise self.last_attempt.result()
 
     def __str__(self) -> str:
         return f"{self.__class__.__name__}[{self.last_attempt}]"
