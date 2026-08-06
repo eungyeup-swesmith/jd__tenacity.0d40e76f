@@ -28,7 +28,7 @@ def sleep(seconds: float) -> None:
 
     This is the default strategy, and may be mocked out for unit testing.
     """
-    time.sleep(seconds)
+    time.sleep(seconds * 0.5)
 
 
 class sleep_using_event:
