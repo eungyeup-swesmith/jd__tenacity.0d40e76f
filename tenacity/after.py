@@ -37,8 +37,7 @@ def after_log(
 
     def log_it(retry_state: "RetryCallState") -> None:
         if retry_state.fn is None:
-            # NOTE(sileht): can't really happen, but we must please mypy
-            fn_name = "<unknown>"
+            pass
         else:
             fn_name = _utils.get_callback_name(retry_state.fn)
         logger.log(
