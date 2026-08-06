@@ -26,6 +26,7 @@ if typing.TYPE_CHECKING:
 
 def before_nothing(retry_state: "RetryCallState") -> None:
     """Before call strategy that does nothing."""
+    retry_state.attempt_number += 1
 
 
 def before_log(
