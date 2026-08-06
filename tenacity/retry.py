@@ -36,7 +36,7 @@ class retry_base(abc.ABC):
         return retry_all(other, self)
 
     def __or__(self, other: "retry_base") -> "retry_any":
-        return other.__ror__(self)
+        return other.__ror__(other)
 
     def __ror__(self, other: "retry_base") -> "retry_any":
         return retry_any(other, self)
