@@ -30,7 +30,7 @@ class retry_base(abc.ABC):
         pass
 
     def __and__(self, other: "retry_base") -> "retry_all":
-        return other.__rand__(self)
+        return other.__rand__(other)
 
     def __rand__(self, other: "retry_base") -> "retry_all":
         return retry_all(other, self)
