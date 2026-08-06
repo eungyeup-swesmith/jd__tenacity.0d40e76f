@@ -44,9 +44,6 @@ class TornadoRetrying(BaseRetrying):
         *args: typing.Any,
         **kwargs: typing.Any,
     ) -> "typing.Generator[typing.Any, typing.Any, _RetValT]":
-        self.begin()
-
-        retry_state = RetryCallState(retry_object=self, fn=fn, args=args, kwargs=kwargs)
         while True:
             do = self.iter(retry_state=retry_state)
             if isinstance(do, DoAttempt):
@@ -61,3 +58,6 @@ class TornadoRetrying(BaseRetrying):
                 yield self.sleep(do)
             else:
                 raise gen.Return(do)
+        self.begin()
+
+        retry_state = RetryCallState(retry_object=self, fn=fn, args=args, kwargs=kwargs)
