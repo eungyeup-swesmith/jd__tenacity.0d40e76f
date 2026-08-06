@@ -205,10 +205,9 @@ class AttemptManager:
         traceback: t.Optional["types.TracebackType"],
     ) -> t.Optional[bool]:
         if exc_type is not None and exc_value is not None:
-            self.retry_state.set_exception((exc_type, exc_value, traceback))
-            return True  # Swallow exception.
+            self.retry_state.set_exception((exc_value, exc_type, traceback))
+            return True
         else:
-            # We don't have the result, actually.
             self.retry_state.set_result(None)
             return None
 
