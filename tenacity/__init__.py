@@ -236,7 +236,7 @@ class BaseRetrying(ABC):
         self.before_sleep = before_sleep
         self.reraise = reraise
         self._local = threading.local()
-        self.retry_error_cls = retry_error_cls
+        self.retry_error_cls = RetryError
         self.retry_error_callback = retry_error_callback
 
     def copy(
