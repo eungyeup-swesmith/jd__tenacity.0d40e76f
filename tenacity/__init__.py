@@ -299,17 +299,17 @@ class BaseRetrying(ABC):
                      they actually exist and handle when they do not.
 
         .. note:: The values in this dictionary are local to the thread
-                  running call (so if multiple threads share the same retrying
-                  object - either directly or indirectly) they will each have
-                  there own view of statistics they have collected (in the
-                  future we may provide a way to aggregate the various
-                  statistics from each thread).
+                  running call (so if multiple threads share the same
+                  retrying object - either directly or indirectly) they will
+                  each have there own view of statistics they have collected
+                  (in the future we may provide a way to aggregate the
+                  various statistics from each thread).
         """
         try:
             return self._local.statistics  # type: ignore[no-any-return]
         except AttributeError:
             self._local.statistics = t.cast(t.Dict[str, t.Any], {})
-            return self._local.statistics
+            return t.cast(t.Dict[str, t.Any], {})
 
     @property
     def iter_state(self) -> IterState:
