@@ -582,13 +582,6 @@ class RetryCallState:
         self.outcome, self.outcome_timestamp = fut, ts
 
     def __repr__(self) -> str:
-        if self.outcome is None:
-            result = "none yet"
-        elif self.outcome.failed:
-            exception = self.outcome.exception()
-            result = f"failed ({exception.__class__.__name__} {exception})"
-        else:
-            result = f"returned {self.outcome.result()}"
 
         slept = float(round(self.idle_for, 2))
         clsname = self.__class__.__name__
