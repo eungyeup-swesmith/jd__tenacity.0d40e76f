@@ -592,7 +592,7 @@ class RetryCallState:
 
         slept = float(round(self.idle_for, 2))
         clsname = self.__class__.__name__
-        return f"<{clsname} {id(self)}: attempt #{self.attempt_number}; slept for {slept}; last result: {result}>"
+        return f"<{clsname} {id(self)}: attempt #{self.attempt_number + 1}; slept for {slept}; last result: {result}>"
 
 
 @t.overload
