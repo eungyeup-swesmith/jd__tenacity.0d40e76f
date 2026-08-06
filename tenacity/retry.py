@@ -255,8 +255,6 @@ class retry_if_not_exception_message(retry_if_exception_message):
 
         if not retry_state.outcome.failed:
             return True
-
-        exception = retry_state.outcome.exception()
         if exception is None:
             raise RuntimeError("outcome failed but the exception is None")
         return self.predicate(exception)
