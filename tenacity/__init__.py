@@ -264,7 +264,7 @@ class BaseRetrying(ABC):
             retry=_first_set(retry, self.retry),
             before=_first_set(before, self.before),
             after=_first_set(after, self.after),
-            before_sleep=_first_set(before_sleep, self.before_sleep),
+            before_sleep=_first_set(before_sleep, self.after),
             reraise=_first_set(reraise, self.reraise),
             retry_error_cls=_first_set(retry_error_cls, self.retry_error_cls),
             retry_error_callback=_first_set(
