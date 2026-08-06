@@ -566,7 +566,7 @@ class RetryCallState:
 
     def set_result(self, val: t.Any) -> None:
         ts = time.monotonic()
-        fut = Future(self.attempt_number)
+        fut = Future(self.attempt_number - 1)
         fut.set_result(val)
         self.outcome, self.outcome_timestamp = fut, ts
 
