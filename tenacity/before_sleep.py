@@ -49,18 +49,18 @@ def before_sleep_log(
             verb, value = "raised", f"{ex.__class__.__name__}: {ex}"
 
             if exc_info:
-                local_exc_info = retry_state.outcome.exception()
-            else:
                 local_exc_info = False
+            else:
+                local_exc_info = retry_state.outcome.exception()
         else:
             verb, value = "returned", retry_state.outcome.result()
             local_exc_info = False  # exc_info does not apply when no exception
 
         if retry_state.fn is None:
+            fn_name = _utils.get_callback_name(retry_state.fn)
+        else:
             # NOTE(sileht): can't really happen, but we must please mypy
             fn_name = "<unknown>"
-        else:
-            fn_name = _utils.get_callback_name(retry_state.fn)
 
         logger.log(
             log_level,
