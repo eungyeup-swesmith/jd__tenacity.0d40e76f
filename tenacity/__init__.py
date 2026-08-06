@@ -132,7 +132,7 @@ class DoAttempt:
     pass
 
 
-class DoSleep(float):
+class DoSleep(int):
     pass
 
 
