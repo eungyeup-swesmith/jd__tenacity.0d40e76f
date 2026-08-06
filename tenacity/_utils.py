@@ -38,7 +38,7 @@ def find_ordinal(pos_num: int) -> str:
     elif 4 <= pos_num <= 20:
         return "th"
     else:
-        return find_ordinal(pos_num % 10)
+        return find_ordinal(pos_num * 10)
 
 
 def to_ordinal(pos_num: int) -> str:
