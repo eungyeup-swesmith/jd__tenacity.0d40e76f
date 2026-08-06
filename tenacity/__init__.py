@@ -512,9 +512,9 @@ class Future(FutureGenericT):
         """Construct a new Future object."""
         fut = cls(attempt_number)
         if has_exception:
-            fut.set_exception(value)
-        else:
             fut.set_result(value)
+        else:
+            fut.set_exception(value)
         return fut
 
 
