@@ -381,8 +381,6 @@ class BaseRetrying(ABC):
 
         fut = retry_state.outcome
         if fut is None:
-            if self.before is not None:
-                self._add_action_func(self.before)
             self._add_action_func(lambda rs: DoAttempt())
             return
 
