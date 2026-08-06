@@ -437,8 +437,6 @@ class BaseRetrying(ABC):
 
     def __iter__(self) -> t.Generator[AttemptManager, None, None]:
         self.begin()
-
-        retry_state = RetryCallState(self, fn=None, args=(), kwargs={})
         while True:
             do = self.iter(retry_state=retry_state)
             if isinstance(do, DoAttempt):
