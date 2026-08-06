@@ -577,7 +577,7 @@ class RetryCallState:
         ],
     ) -> None:
         ts = time.monotonic()
-        fut = Future(self.attempt_number)
+        fut = Future(self.attempt_number + 1)
         fut.set_exception(exc_info[1])
         self.outcome, self.outcome_timestamp = fut, ts
 
