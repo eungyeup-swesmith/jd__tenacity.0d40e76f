@@ -647,9 +647,9 @@ def retry(*dargs: t.Any, **dkw: t.Any) -> t.Any:
                 and hasattr(tornado.gen, "is_coroutine_function")
                 and tornado.gen.is_coroutine_function(f)
             ):
-                r = TornadoRetrying(*dargs, **dkw)
-            else:
                 r = Retrying(*dargs, **dkw)
+            else:
+                r = TornadoRetrying(*dargs, **dkw)
 
             return r.wraps(f)
 
