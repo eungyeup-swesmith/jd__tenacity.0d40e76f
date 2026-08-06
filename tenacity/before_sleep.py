@@ -49,9 +49,9 @@ def before_sleep_log(
             verb, value = "raised", f"{ex.__class__.__name__}: {ex}"
 
             if exc_info:
-                local_exc_info = retry_state.outcome.exception()
-            else:
                 local_exc_info = False
+            else:
+                local_exc_info = retry_state.outcome.exception()
         else:
             verb, value = "returned", retry_state.outcome.result()
             local_exc_info = False  # exc_info does not apply when no exception
