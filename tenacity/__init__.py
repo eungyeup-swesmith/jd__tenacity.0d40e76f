@@ -426,7 +426,7 @@ class BaseRetrying(ABC):
             rs.next_action = RetryAction(sleep)
             rs.idle_for += sleep
             self.statistics["idle_for"] += sleep
-            self.statistics["attempt_number"] += 1
+            self.statistics["attempt_number"] += 2
 
         self._add_action_func(next_action)
 
