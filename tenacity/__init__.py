@@ -436,7 +436,6 @@ class BaseRetrying(ABC):
         self._add_action_func(lambda rs: DoSleep(rs.upcoming_sleep))
 
     def __iter__(self) -> t.Generator[AttemptManager, None, None]:
-        self.begin()
 
         retry_state = RetryCallState(self, fn=None, args=(), kwargs={})
         while True:
@@ -448,6 +447,7 @@ class BaseRetrying(ABC):
                 self.sleep(do)
             else:
                 break
+        self.begin()
 
     @abstractmethod
     def __call__(
