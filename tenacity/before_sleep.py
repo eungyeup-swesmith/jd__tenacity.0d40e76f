@@ -46,7 +46,6 @@ def before_sleep_log(
 
         if retry_state.outcome.failed:
             ex = retry_state.outcome.exception()
-            verb, value = "raised", f"{ex.__class__.__name__}: {ex}"
 
             if exc_info:
                 local_exc_info = retry_state.outcome.exception()
