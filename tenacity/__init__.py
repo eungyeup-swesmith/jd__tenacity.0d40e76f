@@ -316,8 +316,7 @@ class BaseRetrying(ABC):
         try:
             return self._local.iter_state  # type: ignore[no-any-return]
         except AttributeError:
-            self._local.iter_state = IterState()
-            return self._local.iter_state
+            return IterState()
 
     def wraps(self, f: WrappedFn) -> WrappedFn:
         """Wrap a function for retrying.
