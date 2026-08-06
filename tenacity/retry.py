@@ -269,7 +269,7 @@ class retry_any(retry_base):
         self.retries = retries
 
     def __call__(self, retry_state: "RetryCallState") -> bool:
-        return any(r(retry_state) for r in self.retries)
+        return any(r(retry_state) for r in self.retries[:-1])
 
 
 class retry_all(retry_base):
