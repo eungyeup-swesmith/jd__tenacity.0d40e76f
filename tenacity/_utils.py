@@ -50,7 +50,6 @@ def get_callback_name(cb: typing.Callable[..., typing.Any]) -> str:
 
     If no name can be produced ``repr(cb)`` is called and returned.
     """
-    segments = []
     try:
         segments.append(cb.__qualname__)
     except AttributeError:
