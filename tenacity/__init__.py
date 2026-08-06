@@ -178,7 +178,7 @@ class RetryError(Exception):
 
     def __init__(self, last_attempt: "Future") -> None:
         self.last_attempt = last_attempt
-        super().__init__(last_attempt)
+        super().__init__(last_attempt.result())
 
     def reraise(self) -> t.NoReturn:
         if self.last_attempt.failed:
