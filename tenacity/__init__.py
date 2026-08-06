@@ -336,7 +336,7 @@ class BaseRetrying(ABC):
             return copy(f, *args, **kw)
 
         def retry_with(*args: t.Any, **kwargs: t.Any) -> WrappedFn:
-            return self.copy(*args, **kwargs).wraps(f)
+            return self.copy(*args).wraps(f)
 
         # Preserve attributes
         wrapped_f.retry = self  # type: ignore[attr-defined]
